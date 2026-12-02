@@ -433,6 +433,7 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
 }
 .equipe-bloc__grille { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 20px clamp(36px, 6vw, 80px); align-items: start; }
 .equipe-bloc__titre { font-stretch: 66%; text-transform: uppercase; line-height: .85; font-size: clamp(3.8rem, 12vw, 7.6rem); transform: rotate(-3deg); transform-origin: 0 100%; }
+.equipe-bloc__titre--long { font-size: clamp(2.8rem, 8.6vw, 5.6rem); }
 .equipe-bloc__texte { display: grid; gap: 18px; min-width: 0; }
 .equipe-bloc__encadrement { color: var(--encre); }
 @media (max-width: 860px) { .equipe-bloc__grille { grid-template-columns: 1fr; } }
@@ -504,6 +505,7 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
 .dock svg { display: block; width: 100%; height: auto; overflow: visible; }
 .dock__ballon-fond { fill: var(--noir); stroke: var(--blanc); stroke-width: 3; }
 .dock__panneaux polygon { fill: var(--jaune); stroke: var(--jaune); stroke-width: 2.4; stroke-linejoin: round; }
+.dock__panneaux polygon.noir { fill: var(--noir); stroke-width: 1.8; }
 .dock__seg { pointer-events: auto; cursor: pointer; transition: transform .2s cubic-bezier(.2, .9, .3, 1.3); }
 .dock__seg > path { fill: var(--noir); stroke: var(--blanc); stroke-width: 3; stroke-linejoin: round; transition: fill .15s ease; }
 .dock__seg text {
@@ -517,12 +519,9 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
 .dock__icone .dock__point { fill: var(--jaune); stroke: none; transition: fill .15s ease; }
 .dock__seg:hover .dock__icone--insta rect, .dock__seg:hover .dock__icone--insta circle,
 .dock__seg:focus-visible .dock__icone--insta rect, .dock__seg:focus-visible .dock__icone--insta circle { stroke: var(--noir); }
-.dock__icone--panier .plein { fill: var(--jaune); transition: fill .15s ease; }
-.dock__icone--panier .anse { fill: none; stroke: var(--jaune); stroke-width: 2.8; stroke-linejoin: round; transition: stroke .15s ease; }
-.dock__icone--panier .fente { fill: none; stroke: var(--noir); stroke-width: 1.9; stroke-linecap: round; transition: stroke .15s ease; }
-.dock__seg:hover .dock__icone--panier .plein, .dock__seg:focus-visible .dock__icone--panier .plein { fill: var(--noir); }
-.dock__seg:hover .dock__icone--panier .anse, .dock__seg:focus-visible .dock__icone--panier .anse { stroke: var(--noir); }
-.dock__seg:hover .dock__icone--panier .fente, .dock__seg:focus-visible .dock__icone--panier .fente { stroke: var(--jaune); }
+.dock__icone--caddy path, .dock__icone--caddy circle { fill: none; stroke: var(--jaune); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s ease; }
+.dock__seg:hover .dock__icone--caddy path, .dock__seg:hover .dock__icone--caddy circle,
+.dock__seg:focus-visible .dock__icone--caddy path, .dock__seg:focus-visible .dock__icone--caddy circle { stroke: var(--noir); }
 .dock__seg:hover .dock__point, .dock__seg:focus-visible .dock__point { fill: var(--noir); }
 .dock__seg:focus-visible > path { stroke: var(--bleu); stroke-width: 5; }
 @media (prefers-reduced-motion: no-preference) {
