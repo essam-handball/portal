@@ -4,6 +4,7 @@
    2. Intégrations externes (Score'n'co, HelloAsso, Instagram, boutique), pilotées par config.js
    3. Formulaire de contact
    4. Année du pied de page
+   5. Galerie photos de l'accueil
    ========================================================================== */
 (function () {
   "use strict";
@@ -160,4 +161,110 @@
   /* 4. Année -------------------------------------------------------------- */
   var annee = document.getElementById("annee");
   if (annee) { annee.textContent = new Date().getFullYear(); }
+  /* 5. Galerie photos de l'accueil ------------------------------------------
+     Changement de photo par un volet en parallélogramme (CSS). Lecture automatique
+     toutes les 5,5 s, en pause au survol, au clavier ou hors écran, et jamais lancée
+     si le visiteur a demandé moins d'animations. Flèches, clavier et glisser du doigt. */
+  document.documentElement.classList.add("js");
+  var galerie = document.getElementById("galerie");
+  if (galerie) {
+    var photos = Array.prototype.slice.call(galerie.querySelectorAll(".galerie__photo"));
+    var rang = galerie.querySelector("[data-galerie-rang]");
+    var calmeG = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var DUREE = 5500, courant = 0, minuteur = null, enPause = false, visible = false;
+
+    var jouer = function () {
+      window.clearTimeout(minuteur);
+      galerie.classList.remove("est-lecture");
+      if (calmeG || enPause || !visible || document.hidden) { return; }
+      void galerie.offsetWidth;                 // relance l'animation de la barre
+      galerie.classList.add("est-lecture");
+      minuteur = window.setTimeout(function () { aller(courant + 1, 1); }, DUREE);
+    };
+    var aller = function (n, sens) {
+      n = (n + photos.length) % photos.length;
+      if (n === courant) { return; }
+      var sortante = photos[courant], entrante = photos[n];
+      photos.forEach(function (p) { p.classList.remove("est-sortant", "est-entrant-suivant", "est-entrant-precedent"); });
+      sortante.classList.remove("est-actif"); sortante.classList.add("est-sortant");
+      entrante.classList.add("est-actif");
+      if (!calmeG) {
+        entrante.classList.add(sens < 0 ? "est-entrant-precedent" : "est-entrant-suivant");
+        entrante.addEventListener("animationend", function fin(e) {
+          if (e.target !== entrante) { return; }
+          entrante.removeEventListener("animationend", fin);
+          entrante.classList.remove("est-entrant-suivant", "est-entrant-precedent");
+          sortante.classList.remove("est-sortant");
+        });
+      } else { sortante.classList.remove("est-sortant"); }
+      courant = n;
+      if (rang) { rang.textContent = (n < 9 ? "0" : "") + (n + 1); }
+      photos.forEach(function (p, i) { p.setAttribute("aria-hidden", i === n ? "false" : "true"); });
+      jouer();
+    };
+    photos.forEach(function (p, i) { p.setAttribute("aria-hidden", i === 0 ? "false" : "true"); });
+
+    galerie.querySelectorAll("[data-galerie]").forEach(function (b) {
+      b.addEventListener("click", function () { var sens = Number(b.getAttribute("data-galerie")); aller(courant + sens, sens); });
+    });
+    galerie.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { aller(courant - 1, -1); }
+      else if (e.key === "ArrowRight") { aller(courant + 1, 1); }
+    });
+    // Pause au survol et quand le focus est dans la galerie
+    var majPause = function (v) { enPause = v; jouer(); };
+    galerie.addEventListener("mouseenter", function () { majPause(true); });
+    galerie.addEventListener("mouseleave", function () { majPause(galerie.contains(document.activeElement)); });
+    galerie.addEventListener("focusin", function () { majPause(true); });
+    galerie.addEventListener("focusout", function () { majPause(galerie.matches(":hover")); });
+    // Glisser du doigt
+    var x0 = null;
+    galerie.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    galerie.addEventListener("touchend", function (e) {
+      if (x0 === null) { return; }
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { aller(courant + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    // Visionneuse plein écran (balise <dialog>) : mêmes photos, même volet
+    var vis = document.getElementById("visionneuse");
+    if (vis && typeof vis.showModal === "function") {
+      var visFigure = vis.querySelector(".visionneuse__figure");
+      var visImg = visFigure.querySelector("img");
+      var visRang = vis.querySelector("[data-visionneuse-rang]");
+      var visN = 0;
+      var montrer = function (n, sens) {
+        visN = (n + photos.length) % photos.length;
+        var src = photos[visN].querySelector("img");
+        visImg.src = src.getAttribute("src"); visImg.alt = src.getAttribute("alt");
+        if (visRang) { visRang.textContent = (visN < 9 ? "0" : "") + (visN + 1); }
+        visFigure.classList.remove("est-change", "est-change-retour"); void visFigure.offsetWidth;
+        if (sens) { visFigure.classList.add(sens < 0 ? "est-change-retour" : "est-change"); }
+      };
+      galerie.querySelectorAll(".galerie__agrandir").forEach(function (b) {
+        b.addEventListener("click", function () { montrer(courant, 0); vis.showModal(); majPause(true); });
+      });
+      vis.querySelectorAll("[data-visionneuse]").forEach(function (b) {
+        b.addEventListener("click", function () { var s = Number(b.getAttribute("data-visionneuse")); montrer(visN + s, s); });
+      });
+      vis.querySelector(".visionneuse__fermer").addEventListener("click", function () { vis.close(); });
+      vis.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { montrer(visN - 1, -1); } else if (e.key === "ArrowRight") { montrer(visN + 1, 1); }
+      });
+      vis.addEventListener("click", function (e) { if (e.target === vis) { vis.close(); } });
+      vis.addEventListener("close", function () {
+        if (visN !== courant) { aller(visN, visN > courant ? 1 : -1); }
+        majPause(galerie.matches(":hover"));
+      });
+    }
+
+    document.addEventListener("visibilitychange", jouer);
+    // Entrée au défilement, et lecture seulement quand la galerie est à l'écran
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entrees) {
+        visible = entrees[0].isIntersecting;
+        if (visible) { galerie.classList.add("est-visible"); }
+        jouer();
+      }, { threshold: 0.35 }).observe(galerie);
+    } else { visible = true; galerie.classList.add("est-visible"); jouer(); }
+  }
 })();

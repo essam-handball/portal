@@ -120,9 +120,40 @@
           <span class="provisoire">Texte provisoire : histoire et valeurs du club à compléter</span>
           <a class="bouton" href="club.html"><span>Découvrir le club</span></a>
         </div>
-        <!-- Visuel d'attente : à remplacer par une photo du club -->
-        <div class="seme seme--penche" role="img" aria-label="Motif d'hermines aux couleurs du club">
-          <span class="provisoire">Photo du club à venir</span>
+        <!-- Galerie : photos du club (assets/images/galerie/), pilotée par main.js -->
+        <div class="galerie" id="galerie" role="group" aria-roledescription="carrousel" aria-label="Photos du club">
+          <div class="galerie__cadre">
+            <figure class="galerie__photo est-actif">
+              <img src="assets/images/galerie/galerie-01.jpg" alt="L'équipe posant devant les filets, maillots noir et jaune, avec son encadrement" style="object-position: 50% 40%" width="1400" height="934" decoding="async">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : L'équipe posant devant les filets, maillots noir et jaune, avec son encadrement"></button>
+            </figure>
+            <figure class="galerie__photo">
+              <img src="assets/images/galerie/galerie-02.jpg" alt="Les joueurs et le public réunis au milieu de la salle" style="object-position: 50% 50%" width="1400" height="934" decoding="async" loading="lazy">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Les joueurs et le public réunis au milieu de la salle"></button>
+            </figure>
+            <figure class="galerie__photo">
+              <img src="assets/images/galerie/galerie-03.jpg" alt="Duel aérien au-dessus de la défense, ballon armé" style="object-position: 50% 28%" width="934" height="1400" decoding="async" loading="lazy">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Duel aérien au-dessus de la défense, ballon armé"></button>
+            </figure>
+            <figure class="galerie__photo">
+              <img src="assets/images/galerie/galerie-04.jpg" alt="Tir en suspension devant la défense adverse" style="object-position: 50% 50%" width="1400" height="934" decoding="async" loading="lazy">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Tir en suspension devant la défense adverse"></button>
+            </figure>
+            <figure class="galerie__photo">
+              <img src="assets/images/galerie/galerie-05.jpg" alt="Photo d'équipe en salle, sous les banderoles des partenaires" style="object-position: 50% 55%" width="1400" height="934" decoding="async" loading="lazy">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Photo d'équipe en salle, sous les banderoles des partenaires"></button>
+            </figure>
+            <figure class="galerie__photo">
+              <img src="assets/images/galerie/galerie-06.jpg" alt="Un joueur de l'ESSAM arme son tir, ballon en main" style="object-position: 50% 30%" width="934" height="1400" decoding="async" loading="lazy">
+              <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Un joueur de l'ESSAM arme son tir, ballon en main"></button>
+            </figure>
+            <span class="galerie__compteur" aria-hidden="true"><b data-galerie-rang>01</b> / 06</span>
+            <span class="galerie__progres" aria-hidden="true"></span>
+          </div>
+          <div class="galerie__commandes">
+            <button class="fleche-defile" type="button" data-galerie="-1" aria-controls="galerie" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="fleche-defile" type="button" data-galerie="1" aria-controls="galerie" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
 
@@ -294,6 +325,19 @@
     </a>
   </svg>
 </nav>
+
+<!-- Visionneuse de la galerie (ouverte au clic sur une photo) -->
+<dialog class="visionneuse sur-noir" id="visionneuse" aria-label="Photos du club en grand">
+  <button class="visionneuse__fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure class="visionneuse__figure"><img src="" alt=""></figure>
+  <div class="visionneuse__bas">
+    <span class="galerie__compteur visionneuse__compteur" aria-hidden="true"><b data-visionneuse-rang>01</b> / 06</span>
+    <div class="galerie__commandes">
+      <button class="fleche-defile" type="button" data-visionneuse="-1" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="fleche-defile" type="button" data-visionneuse="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
