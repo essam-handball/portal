@@ -632,3 +632,44 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Ajouts du 03/12/2026 ---------- */
+.personne__nom { font-weight: 700; font-size: 1.15rem; }
+.personnes--duo { grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); }
+.equipe-ligne__coach { color: var(--encre); }
+
+/* Le mot du président */
+.mot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.mot__photo { margin: 0; }
+.mot__photo img { width: 100%; max-width: 420px; height: auto; margin-inline: auto; border: 4px solid var(--noir); box-shadow: 12px 12px 0 var(--noir); transform: rotate(-2deg); }
+.mot__texte > p { max-width: 62ch; }
+.mot__signature { margin-top: 6px; }
+.mot__devise { font-style: italic; font-weight: 900; font-stretch: 78%; font-size: 1.5rem; line-height: 1.1; }
+@media (max-width: 860px) { .mot { grid-template-columns: 1fr; } }
+
+/* Photos du club (page Le club) : trois photos côte à côte */
+.photos-club { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); align-items: start; }
+.photos-club .photo-club { margin: clamp(40px, 6vw, 72px) 0 0; }
+.photos-club .photo-club img { box-shadow: 8px 8px 0 var(--jaune); }
+.photo-club figcaption { margin-top: 18px; text-align: center; font-style: italic; font-weight: 900; font-stretch: 78%; font-size: 1.3rem; }
+.photos-club .photo-club:nth-child(2) img { transform: rotate(1.2deg); }
+@media (max-width: 860px) { .photos-club { grid-template-columns: 1fr; } .photos-club .photo-club { margin-top: 28px; } }
+
+/* Planning compact : tient dans la largeur d'un téléphone, sans défilement latéral */
+.planning { overflow-x: visible; }
+.planning__table { min-width: 0; table-layout: fixed; }
+.planning__table th, .planning__table td { padding: 8px 8px; }
+.planning__table tbody th { width: 17%; white-space: normal; font-size: .95rem; }
+.planning__creneaux { gap: 8px; }
+.planning__creneaux li > span { font-size: .85em; }
+@media (max-width: 600px) {
+  .planning__table { font-size: .78rem; border-width: 2px; }
+  .planning__table th, .planning__table td { padding: 6px 3px; border-width: 1px; }
+  .planning__table thead th { font-size: .74rem; letter-spacing: 0; }
+  .planning__table tbody th { width: 20%; font-size: .72rem; }
+  .planning__creneaux { gap: 6px; }
+  .planning__creneaux li { line-height: 1.2; }
+  .planning__creneaux li > span { font-size: .72rem; }
+}
+.planning__table thead th:first-child { width: 17%; }
+@media (max-width: 600px) { .planning__table thead th:first-child { width: 20%; } }

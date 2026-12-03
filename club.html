@@ -64,6 +64,7 @@
       <h1 class="entete-page__titre" id="titre-page">Le club</h1>
       <p class="entete-page__intro">L'Étoile Sportive Saint-Avé Meucon réunit les handballeuses et handballeurs de deux communes du Morbihan, des plus jeunes jusqu'aux séniors.</p>
       <ul class="entete-page__ancres">
+        <li><a class="bouton bouton--ligne" href="#mot-du-president"><span>Le mot du président</span></a></li>
         <li><a class="bouton bouton--ligne" href="#bureau"><span>Le bureau</span></a></li>
         <li><a class="bouton bouton--ligne" href="#salles"><span>Nos salles</span></a></li>
         <li><a class="bouton bouton--ligne" href="#planning"><span>Entraînements</span></a></li>
@@ -86,10 +87,36 @@
         <span class="provisoire">Valeurs à confirmer par le club</span>
       </div>
     </div>
-    <div class="conteneur">
+    <div class="conteneur photos-club">
       <figure class="photo-club">
         <img src="assets/images/photo-club.jpg" alt="Joueurs et public réunis au milieu de la salle" width="1400" height="1050" loading="lazy" decoding="async">
       </figure>
+      <figure class="photo-club">
+        <img src="assets/images/galerie/galerie-le-club.jpg" alt="Le club réuni dans la salle, drapeaux jaunes à la main, devant le logo des 50 ans" width="1400" height="1050" loading="lazy" decoding="async">
+        <figcaption>Le club</figcaption>
+      </figure>
+      <figure class="photo-club">
+        <img src="assets/images/anciens-presidents.jpg" alt="Les anciens présidents du club devant le logo des 50 ans, 1976 – 2026" width="1400" height="1050" loading="lazy" decoding="async">
+        <figcaption>Les anciens présidents</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Le mot du président -->
+  <section class="bande bande--jaune" id="mot-du-president" aria-labelledby="titre-mot">
+    <div class="conteneur mot">
+      <figure class="mot__photo">
+        <img src="assets/images/president.jpg" alt="Le président du club, poing levé, à bord de l'autolaveuse de la salle" width="800" height="1067" loading="lazy" decoding="async">
+      </figure>
+      <div class="mot__texte pile">
+        <h2 class="titre" id="titre-mot">Le mot du président</h2>
+        <p class="chapo">Le handball, bien plus qu'un sport&nbsp;!</p>
+        <p>Notre club est avant tout une grande famille où chacun trouve sa place, quel que soit son âge ou son niveau.</p>
+        <p>Nous souhaitons faire vivre un esprit fondé sur le plaisir de jouer, le partage, la convivialité et le respect. Le handball est aussi une formidable école de développement personnel&nbsp;: apprendre, progresser, prendre confiance en soi et s'épanouir, individuellement comme collectivement.</p>
+        <p>Notre ambition est simple&nbsp;: faire du club un lieu de sport, de rencontres, de bien-être et de plaisir, où chacun grandit et contribue à la réussite de tous.</p>
+        <p class="mot__signature"><strong>Le Président</strong><br>DA VIKEN – ESSAM Handball</p>
+        <p class="mot__devise">Ensemble, partageons bien plus que du handball&nbsp;!</p>
+      </div>
     </div>
   </section>
 
@@ -97,15 +124,19 @@
   <section class="bande bande--pale" id="bureau" aria-labelledby="titre-bureau">
     <div class="conteneur">
       <div class="tete">
-        <h2 class="titre" id="titre-bureau">Bureau et encadrement</h2>
+        <h2 class="titre" id="titre-bureau">Le bureau</h2>
       </div>
       <ul class="personnes">
-        <li class="personne"><span class="personne__role">Présidence</span><span class="a-completer">Nom à compléter</span></li>
-        <li class="personne"><span class="personne__role">Trésorerie</span><span class="a-completer">Nom à compléter</span></li>
-        <li class="personne"><span class="personne__role">Secrétariat</span><span class="a-completer">Nom à compléter</span></li>
-        <li class="personne"><span class="personne__role">Encadrement technique</span><span class="a-completer">Nom à compléter</span></li>
+        <li class="personne"><span class="personne__role">Président</span><span class="personne__nom">Filipe Da Silva</span></li>
+        <li class="personne"><span class="personne__role">Vice-Président</span><span class="personne__nom">Clément Bessonnet</span></li>
+        <li class="personne"><span class="personne__role">Secrétaire</span><span class="personne__nom">Julien Burban</span></li>
+        <li class="personne"><span class="personne__role">Trésorier</span><span class="personne__nom">Philippe Le Roux</span></li>
+        <li class="personne"><span class="personne__role">Événementiel et sponsoring</span><span class="personne__nom">Olivier Bazot</span></li>
+        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Julie Pouliquen</span></li>
+        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Nicolas Paitier</span></li>
+        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Sonia Da Silva</span></li>
+        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Jules Belen</span></li>
       </ul>
-      <p class="note"><span class="provisoire">Composition du bureau et des salariés à fournir</span></p>
     </div>
   </section>
 
@@ -144,14 +175,14 @@
           <caption class="sr-only">Planning des entraînements, saison 2026-2027</caption>
           <thead><tr><th scope="col"><span class="sr-only">Catégorie</span></th><th scope="col">Filles</th><th scope="col">Garçons</th></tr></thead>
           <tbody>
-            <tr><th scope="row">École de hand</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Samedi</strong> 3-5 ans, 9h – 10h<span>Saint-Avé</span></li><li><strong>Samedi</strong> 5-8 ans, 10h – 11h<span>Saint-Avé</span></li></ul></td></tr>
-            <tr><th scope="row">U11</th><td><ul class="planning__creneaux"><li><strong>Lundi</strong> 17h – 18h15<span>Saint-Avé</span></li><li><strong>Mercredi</strong> 13h – 14h15<span>Saint-Avé</span></li><li><strong>Vendredi</strong> 17h – 18h30<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mercredi</strong> 13h – 14h15<span>Saint-Avé</span></li><li><strong>Vendredi</strong> 17h – 18h30<span>Meucon</span></li></ul></td></tr>
-            <tr><th scope="row">U13</th><td><ul class="planning__creneaux"><li><strong>Mardi</strong> 17h – 18h30<span>Meucon</span></li><li><strong>Vendredi</strong> 17h – 18h30<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mercredi</strong> 14h15 – 15h30<span>Saint-Avé</span></li><li><strong>Vendredi</strong> 18h30 – 20h<span>Meucon</span></li></ul></td></tr>
-            <tr><th scope="row">U15</th><td><ul class="planning__creneaux"><li><strong>Mercredi</strong> 17h – 18h30<span>Saint-Avé</span></li><li><strong>Vendredi</strong> 18h30 – 20h<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mercredi</strong> 15h30 – 17h<span>Saint-Avé</span></li><li><strong>Jeudi</strong> 18h15 – 19h45<span>Saint-Avé</span></li></ul></td></tr>
-            <tr><th scope="row">U18</th><td class="planning__vide"><span aria-hidden="true">—</span><span class="sr-only">pas d'équipe</span></td><td><ul class="planning__creneaux"><li><strong>Mardi</strong> 18h30 – 20h<span>Meucon</span></li><li><strong>Vendredi</strong> 20h – 21h30<span>Meucon</span></li></ul></td></tr>
-            <tr><th scope="row">Séniors</th><td class="planning__vide"><span aria-hidden="true">—</span><span class="sr-only">pas d'équipe</span></td><td><ul class="planning__creneaux"><li><strong>Mardi</strong> 20h – 21h30<span>Meucon</span></li><li><strong>Vendredi</strong> 20h15 – 21h45<span>Saint-Avé</span></li></ul></td></tr>
-            <tr><th scope="row">Handfit</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Jeudi</strong> 19h45 – 20h45<span>Saint-Avé</span></li></ul></td></tr>
-            <tr><th scope="row">Loisirs</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Jeudi</strong> 20h30 – 21h30<span>Saint-Avé</span></li></ul></td></tr>
+            <tr><th scope="row">École<br>de hand</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Sam.</strong> 3-5 ans, 9h–10h<span>Saint-Avé</span></li><li><strong>Sam.</strong> 5-8 ans, 10h–11h<span>Saint-Avé</span></li></ul></td></tr>
+            <tr><th scope="row">U11</th><td><ul class="planning__creneaux"><li><strong>Lun.</strong> 17h–18h15<span>Saint-Avé</span></li><li><strong>Mer.</strong> 13h–14h15<span>Saint-Avé</span></li><li><strong>Ven.</strong> 17h–18h30<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mer.</strong> 13h–14h15<span>Saint-Avé</span></li><li><strong>Ven.</strong> 17h–18h30<span>Meucon</span></li></ul></td></tr>
+            <tr><th scope="row">U13</th><td><ul class="planning__creneaux"><li><strong>Mar.</strong> 17h–18h30<span>Meucon</span></li><li><strong>Ven.</strong> 17h–18h30<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mer.</strong> 14h15–15h30<span>Saint-Avé</span></li><li><strong>Ven.</strong> 18h30–20h<span>Meucon</span></li></ul></td></tr>
+            <tr><th scope="row">U15</th><td><ul class="planning__creneaux"><li><strong>Mer.</strong> 17h–18h30<span>Saint-Avé</span></li><li><strong>Ven.</strong> 18h30–20h<span>Meucon</span></li></ul></td><td><ul class="planning__creneaux"><li><strong>Mer.</strong> 15h30–17h<span>Saint-Avé</span></li><li><strong>Jeu.</strong> 18h15–19h45<span>Saint-Avé</span></li></ul></td></tr>
+            <tr><th scope="row">U18</th><td class="planning__vide"><span aria-hidden="true">—</span><span class="sr-only">pas d'équipe</span></td><td><ul class="planning__creneaux"><li><strong>Mar.</strong> 18h30–20h<span>Meucon</span></li><li><strong>Ven.</strong> 20h–21h30<span>Meucon</span></li></ul></td></tr>
+            <tr><th scope="row">Séniors</th><td class="planning__vide"><span aria-hidden="true">—</span><span class="sr-only">pas d'équipe</span></td><td><ul class="planning__creneaux"><li><strong>Mar.</strong> 20h–21h30<span>Meucon</span></li><li><strong>Ven.</strong> 20h15–21h45<span>Saint-Avé</span></li></ul></td></tr>
+            <tr><th scope="row">Handfit</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Jeu.</strong> 19h45–20h45<span>Saint-Avé</span></li></ul></td></tr>
+            <tr><th scope="row">Loisirs</th><td colspan="2"><ul class="planning__creneaux planning__creneaux--large"><li><strong>Jeu.</strong> 20h30–21h30<span>Saint-Avé</span></li></ul></td></tr>
             
           </tbody>
         </table>
