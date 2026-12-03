@@ -224,11 +224,6 @@ h1, h2, h3 {
 .lien-fort:hover { text-decoration-color: var(--jaune); }
 .bande--pale .lien-fort:hover { text-decoration-color: var(--encre); }
 
-/* Contenu provisoire : étiquette à retirer quand le vrai contenu arrive */
-.provisoire {
-  display: inline-block; justify-self: start; padding: 3px 10px;
-  border: 2px dashed currentColor; font-size: .8rem; font-weight: 700; line-height: 1.4;
-}
 
 /* ---------- Le club ---------- */
 .club { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 80px); align-items: center; }
@@ -247,7 +242,6 @@ h1, h2, h3 {
   border: 4px solid var(--noir); box-shadow: 12px 12px 0 var(--noir);
 }
 .seme--penche { transform: rotate(3deg); }
-.seme .provisoire { background: var(--blanc); border-style: solid; }
 
 /* ---------- Galerie du club (accueil) ----------
    Cadre penché à ombre dure comme le semé d'hermines ; changement de photo par un
@@ -473,7 +467,6 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
 .pile > p { max-width: 62ch; color: var(--encre); }
 .bande--noire .pile > p { color: var(--brume); }
 .pile .bouton { margin-left: 6px; }
-.a-completer { font-style: italic; color: var(--encre); }
 
 /* Bureau et encadrement */
 .personnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; list-style: none; margin: 0; padding: 0; }
@@ -671,5 +664,49 @@ a.rang:hover { background: var(--jaune); padding-inline: 20px; }
   .planning__creneaux li { line-height: 1.2; }
   .planning__creneaux li > span { font-size: .72rem; }
 }
-.planning__table thead th:first-child { width: 17%; }
-@media (max-width: 600px) { .planning__table thead th:first-child { width: 20%; } }
+
+/* ---------- Retouches du 03/12/2026 (2) ---------- */
+/* Bureau : nom en gras, fonction dessous */
+.personne__nom { font-style: italic; font-weight: 900; font-stretch: 78%; font-size: 1.7rem; line-height: 1; }
+.personne__role { font-style: normal; font-weight: 600; font-stretch: 100%; font-size: 1rem; line-height: 1.3; color: var(--encre); }
+
+/* Mot du président : photo à gauche, plus petite, dans un encadré */
+.mot { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 48px); }
+.mot__photo { padding: 10px; background: var(--blanc); border: 4px solid var(--noir); box-shadow: 8px 8px 0 var(--noir); }
+.mot__photo img { display: block; max-width: none; border: 0; box-shadow: none; transform: none; }
+@media (max-width: 620px) { .mot { grid-template-columns: minmax(0, 200px); justify-content: start; } }
+
+
+/* ---------- Valeurs qui défilent (page Le club) ---------- */
+.valeurs { display: grid; gap: 24px; justify-items: start; min-width: 0; }
+.valeurs__liste { list-style: none; margin: 0; padding: 0; display: grid; width: 100%; }
+.valeur { grid-area: 1 / 1; display: grid; gap: 14px; align-content: start; padding-top: 18px; border-top: 6px solid var(--noir); }
+.valeur__rang { font-style: italic; font-weight: 900; font-stretch: 66%; font-size: 4.2rem; line-height: .8; color: var(--noir); }
+.valeur__nom { font-style: italic; font-weight: 900; font-stretch: 70%; text-transform: uppercase; line-height: .95; font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.valeur__texte { max-width: 38ch; font-size: 1.2rem; line-height: 1.4; color: var(--encre); }
+.valeurs__commandes { display: flex; align-items: center; gap: 14px; }
+.valeurs__compteur { font-style: italic; font-weight: 900; font-stretch: 85%; margin-right: 6px; }
+.js .valeur { visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+.js .valeur.est-actif { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+html:not(.js) .valeurs__liste { gap: 32px; }
+html:not(.js) .valeur { grid-area: auto; }
+html:not(.js) .valeurs__commandes { display: none; }
+@media (prefers-reduced-motion: reduce) { .js .valeur { transition: none; transform: none; } }
+
+/* Planning : colonnes resserrées */
+.planning__table { width: auto; max-width: 100%; min-width: 0; table-layout: auto; }
+.planning__table th, .planning__table td { padding: 8px 12px; }
+.planning__table tbody th { width: auto; white-space: nowrap; padding-inline: 14px; }
+.planning__creneaux { gap: 8px; }
+.planning__creneaux li { display: block; line-height: 1.25; }
+.planning__creneaux li > strong { margin-right: .3em; }
+.planning__creneaux li > span { display: block; }
+.planning__creneaux--large { gap: 8px; }
+@media (max-width: 600px) {
+  .planning__table { width: 100%; table-layout: fixed; font-size: .72rem; }
+  .planning__table th, .planning__table td { padding: 5px 2px; }
+  .planning__table thead th { font-size: .7rem; }
+  .planning__table thead th:first-child, .planning__table tbody th { width: 17%; white-space: normal; padding-inline: 3px; font-size: .66rem; }
+  .planning__creneaux { gap: 5px; }
+  .planning__creneaux li > span { font-size: .66rem; }
+}

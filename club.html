@@ -73,32 +73,76 @@
     </div>
   </section>
 
-  <!-- Histoire et valeurs -->
-  <section class="bande bande--blanche" aria-labelledby="titre-histoire">
-    <div class="conteneur grille-2">
-      <div class="pile">
-        <h2 class="titre" id="titre-histoire">Notre histoire</h2>
-        <p>L'histoire du club, sa création, ses grandes saisons et les personnes qui l'ont fait grandir.</p>
-        <span class="provisoire">Texte à rédiger par le club</span>
-      </div>
-      <div class="pile">
+  <!-- Nos valeurs (à gauche, elles défilent) et galerie (à droite) -->
+  <section class="bande bande--blanche" aria-labelledby="titre-valeurs">
+    <div class="conteneur club">
+      <div class="valeurs" id="valeurs" role="group" aria-roledescription="carrousel" aria-label="Nos valeurs">
         <h2 class="titre" id="titre-valeurs">Nos valeurs</h2>
-        <p>Ce qui compte pour l'ESSAM, sur le terrain et en dehors : l'accueil, l'esprit d'équipe, la formation des jeunes.</p>
-        <span class="provisoire">Valeurs à confirmer par le club</span>
+        <ul class="valeurs__liste">
+          <li class="valeur est-actif">
+            <span class="valeur__rang" aria-hidden="true">01</span>
+            <h3 class="valeur__nom">Esprit de famille</h3>
+            <p class="valeur__texte">Une grande famille où chacun trouve sa place, quel que soit son âge ou son niveau.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">02</span>
+            <h3 class="valeur__nom">Plaisir de jouer</h3>
+            <p class="valeur__texte">Un esprit fondé sur le plaisir de jouer, à chaque entraînement et à chaque match.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">03</span>
+            <h3 class="valeur__nom">Partage</h3>
+            <p class="valeur__texte">Ensemble, partageons bien plus que du handball.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">04</span>
+            <h3 class="valeur__nom">Convivialité</h3>
+            <p class="valeur__texte">Un lieu de rencontres, de bien-être et de plaisir.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">05</span>
+            <h3 class="valeur__nom">Respect</h3>
+            <p class="valeur__texte">Le respect, au cœur de l'esprit du club.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">06</span>
+            <h3 class="valeur__nom">Épanouissement</h3>
+            <p class="valeur__texte">Apprendre, progresser, prendre confiance en soi, individuellement comme collectivement.</p>
+          </li>
+          <li class="valeur">
+            <span class="valeur__rang" aria-hidden="true">07</span>
+            <h3 class="valeur__nom">Esprit collectif</h3>
+            <p class="valeur__texte">Chacun grandit et contribue à la réussite de tous.</p>
+          </li>
+        </ul>
+        <div class="galerie__commandes valeurs__commandes">
+          <span class="valeurs__compteur" aria-hidden="true"><b data-valeurs-rang>01</b> / 07</span>
+          <button class="fleche-defile" type="button" data-valeurs="-1" aria-controls="valeurs" aria-label="Valeur précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="fleche-defile" type="button" data-valeurs="1" aria-controls="valeurs" aria-label="Valeur suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
-    </div>
-    <div class="conteneur photos-club">
-      <figure class="photo-club">
-        <img src="assets/images/photo-club.jpg" alt="Joueurs et public réunis au milieu de la salle" width="1400" height="1050" loading="lazy" decoding="async">
-      </figure>
-      <figure class="photo-club">
-        <img src="assets/images/galerie/galerie-le-club.jpg" alt="Le club réuni dans la salle, drapeaux jaunes à la main, devant le logo des 50 ans" width="1400" height="1050" loading="lazy" decoding="async">
-        <figcaption>Le club</figcaption>
-      </figure>
-      <figure class="photo-club">
-        <img src="assets/images/anciens-presidents.jpg" alt="Les anciens présidents du club devant le logo des 50 ans, 1976 – 2026" width="1400" height="1050" loading="lazy" decoding="async">
-        <figcaption>Les anciens présidents</figcaption>
-      </figure>
+        <div class="galerie" id="galerie" role="group" aria-roledescription="carrousel" aria-label="Photos du club">
+          <div class="galerie__cadre">
+              <figure class="galerie__photo est-actif">
+                <img src="assets/images/photo-club.jpg" alt="Joueurs et public réunis au milieu de la salle" style="object-position: 50% 50%" width="1400" height="1050" decoding="async">
+                <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Joueurs et public réunis au milieu de la salle"></button>
+              </figure>
+              <figure class="galerie__photo">
+                <img src="assets/images/galerie/galerie-le-club.jpg" alt="Le club réuni dans la salle, drapeaux jaunes à la main, devant le logo des 50 ans" style="object-position: 50% 55%" width="1400" height="1050" decoding="async" loading="lazy">
+                <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Le club réuni dans la salle, drapeaux jaunes à la main, devant le logo des 50 ans"></button>
+              </figure>
+              <figure class="galerie__photo">
+                <img src="assets/images/anciens-presidents.jpg" alt="Les anciens présidents du club devant le logo des 50 ans, 1976 – 2026" style="object-position: 50% 50%" width="1400" height="1050" decoding="async" loading="lazy">
+                <button class="galerie__agrandir" type="button" aria-label="Agrandir la photo : Les anciens présidents du club devant le logo des 50 ans, 1976 – 2026"></button>
+              </figure>
+              <span class="galerie__compteur" aria-hidden="true"><b data-galerie-rang>01</b> / 03</span>
+              <span class="galerie__progres" aria-hidden="true"></span>
+          </div>
+          <div class="galerie__commandes">
+            <button class="fleche-defile" type="button" data-galerie="-1" aria-controls="galerie" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="fleche-defile" type="button" data-galerie="1" aria-controls="galerie" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
     </div>
   </section>
 
@@ -127,15 +171,15 @@
         <h2 class="titre" id="titre-bureau">Le bureau</h2>
       </div>
       <ul class="personnes">
-        <li class="personne"><span class="personne__role">Président</span><span class="personne__nom">Filipe Da Silva</span></li>
-        <li class="personne"><span class="personne__role">Vice-Président</span><span class="personne__nom">Clément Bessonnet</span></li>
-        <li class="personne"><span class="personne__role">Secrétaire</span><span class="personne__nom">Julien Burban</span></li>
-        <li class="personne"><span class="personne__role">Trésorier</span><span class="personne__nom">Philippe Le Roux</span></li>
-        <li class="personne"><span class="personne__role">Événementiel et sponsoring</span><span class="personne__nom">Olivier Bazot</span></li>
-        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Julie Pouliquen</span></li>
-        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Nicolas Paitier</span></li>
-        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Sonia Da Silva</span></li>
-        <li class="personne"><span class="personne__role">Membre du bureau</span><span class="personne__nom">Jules Belen</span></li>
+        <li class="personne"><span class="personne__nom">Filipe Da Silva</span><span class="personne__role">Président</span></li>
+        <li class="personne"><span class="personne__nom">Clément Bessonnet</span><span class="personne__role">Vice-Président</span></li>
+        <li class="personne"><span class="personne__nom">Julien Burban</span><span class="personne__role">Secrétaire</span></li>
+        <li class="personne"><span class="personne__nom">Philippe Le Roux</span><span class="personne__role">Trésorier</span></li>
+        <li class="personne"><span class="personne__nom">Olivier Bazot</span><span class="personne__role">Événementiel et sponsoring</span></li>
+        <li class="personne"><span class="personne__nom">Julie Pouliquen</span><span class="personne__role">Membre du bureau</span></li>
+        <li class="personne"><span class="personne__nom">Nicolas Paitier</span><span class="personne__role">Membre du bureau</span></li>
+        <li class="personne"><span class="personne__nom">Sonia Da Silva</span><span class="personne__role">Membre du bureau</span></li>
+        <li class="personne"><span class="personne__nom">Jules Belen</span><span class="personne__role">Membre du bureau</span></li>
       </ul>
     </div>
   </section>
@@ -210,7 +254,6 @@
           <p>L'inscription à la saison 2026-2027 et le paiement de la cotisation se font sur HelloAsso.</p>
         </li>
       </ol>
-      <p class="note"><span class="provisoire">Étapes 1 et 2 à valider par le club</span></p>
       <div class="actions">
         <a class="bouton" href="https://www.helloasso.com/associations/etoile-sportive-saint-ave-meucon-handball/adhesions/inscription-saison-2026-2027" data-lien="helloasso.inscription" target="_blank" rel="noopener noreferrer"><span>S'inscrire sur HelloAsso</span></a>
         <a class="bouton bouton--ligne" href="contact.html#formulaire"><span>Contacter le club</span></a>
@@ -296,6 +339,19 @@
     </a>
   </svg>
 </nav>
+
+<!-- Visionneuse de la galerie (ouverte au clic sur une photo) -->
+<dialog class="visionneuse sur-noir" id="visionneuse" aria-label="Photos du club en grand">
+  <button class="visionneuse__fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure class="visionneuse__figure"><img src="" alt=""></figure>
+  <div class="visionneuse__bas">
+    <span class="galerie__compteur visionneuse__compteur" aria-hidden="true"><b data-visionneuse-rang>01</b> / 03</span>
+    <div class="galerie__commandes">
+      <button class="fleche-defile" type="button" data-visionneuse="-1" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="fleche-defile" type="button" data-visionneuse="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>

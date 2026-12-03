@@ -268,3 +268,44 @@
     } else { visible = true; galerie.classList.add("est-visible"); jouer(); }
   }
 })();
+
+/* Valeurs du club (page Le club) : une valeur à la fois, qui défile seule toutes les 4,5 s,
+   en pause au survol ou au clavier, jamais lancée si le visiteur a demandé moins d'animations. */
+(function () {
+  var bloc = document.getElementById("valeurs");
+  if (!bloc) { return; }
+  var items = Array.prototype.slice.call(bloc.querySelectorAll(".valeur"));
+  var rang = bloc.querySelector("[data-valeurs-rang]");
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var courant = 0, minuteur = null, enPause = false, visible = false;
+  var jouer = function () {
+    window.clearTimeout(minuteur);
+    if (calme || enPause || !visible || document.hidden) { return; }
+    minuteur = window.setTimeout(function () { aller(courant + 1); }, 4500);
+  };
+  var aller = function (n) {
+    n = (n + items.length) % items.length;
+    items[courant].classList.remove("est-actif");
+    items[n].classList.add("est-actif");
+    courant = n;
+    if (rang) { rang.textContent = (n < 9 ? "0" : "") + (n + 1); }
+    items.forEach(function (it, i) { it.setAttribute("aria-hidden", i === n ? "false" : "true"); });
+    jouer();
+  };
+  items.forEach(function (it, i) { it.setAttribute("aria-hidden", i === 0 ? "false" : "true"); });
+  bloc.querySelectorAll("[data-valeurs]").forEach(function (b) {
+    b.addEventListener("click", function () { aller(courant + Number(b.getAttribute("data-valeurs"))); });
+  });
+  bloc.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { aller(courant - 1); } else if (e.key === "ArrowRight") { aller(courant + 1); }
+  });
+  var majPause = function (v) { enPause = v; jouer(); };
+  bloc.addEventListener("mouseenter", function () { majPause(true); });
+  bloc.addEventListener("mouseleave", function () { majPause(bloc.contains(document.activeElement)); });
+  bloc.addEventListener("focusin", function () { majPause(true); });
+  bloc.addEventListener("focusout", function () { majPause(bloc.matches(":hover")); });
+  document.addEventListener("visibilitychange", jouer);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; jouer(); }, { threshold: 0.35 }).observe(bloc);
+  } else { visible = true; jouer(); }
+})();
